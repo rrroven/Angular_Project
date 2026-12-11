@@ -1,0 +1,25 @@
+<div class="header">
+  <h2>Customer Directory</h2>
+  <p>This data is flowing from the <strong>CustomerService</strong>!</p>
+</div>
+
+<!-- Notice the '()' on customerList() - this is how we read a Signal! -->
+@for (customer of customerList(); track customer.customerId) {
+  <div class="test-card">
+    <h3>{{ customer.firstName }} {{ customer.lastName }}</h3>
+    <hr>
+    <p><strong>ID:</strong> {{ customer.customerId }}</p>
+    <p>
+      <strong>Status:</strong> 
+      <!-- We dynamically assign CSS classes based on the status -->
+      <span class="status-badge status-{{ customer.status.toLowerCase() }}">
+        {{ customer.status }}
+      </span>
+    </p>
+    <p><strong>Contact:</strong> {{ customer.email }}</p>
+  </div>
+} @empty {
+  <div class="test-card">
+    <p>No customers found.</p>
+  </div>
+}

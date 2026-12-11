@@ -1,0 +1,35 @@
+<div class="p2-wrapper">
+  <h1>Customer Directory (Angular P2 Component)</h1>
+
+  <div class="instruction">
+    <p>
+      This component transforms <code>p2/app2.html</code> &amp; <code>p2/app2.js</code>: it reads from
+      <code>CustomerService</code>, logs the report to the Developer Console, and declaratively renders
+      strictly-typed <code>Customer</code> cards to the DOM without <code>document.createElement</code>!
+    </p>
+  </div>
+
+  <!-- Replaces document.getElementById('customer-container') and appendChild() -->
+  <div id="customer-container">
+    @for (customer of customers(); track customer.customerId) {
+      <div class="customer-card">
+        <h2>
+          {{ customer.firstName }} {{ customer.lastName }}
+          <span>(#{{ customer.customerId }})</span>
+        </h2>
+        <p><strong>Contact:</strong> {{ customer.email }} | {{ customer.phone }}</p>
+        <p>
+          <strong>Address:</strong>
+          {{ customer.address }}, {{ customer.city }}, {{ customer.state }} {{ customer.zipCode }}
+        </p>
+        <span class="status status-{{ customer.status.toLowerCase() }}">
+          {{ customer.status }}
+        </span>
+      </div>
+    } @empty {
+      <div class="customer-card">
+        <p>No customer records available.</p>
+      </div>
+    }
+  </div>
+</div>

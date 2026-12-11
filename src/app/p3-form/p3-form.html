@@ -1,0 +1,85 @@
+<div class="p3-wrapper">
+  <h1>Customer Directory App (Angular P3 Component)</h1>
+
+  <div class="instruction">
+    <p>
+      Fill out the form to add a new customer. Thanks to <code>[(ngModel)]</code> and
+      <code>CustomerService</code> Signals, the page (and every other component sharing the service)
+      re-renders automatically!
+    </p>
+  </div>
+
+  <div class="form-container">
+    <h2>Add New Customer</h2>
+
+    <div class="input-group">
+      <label>Customer ID</label>
+      <input type="text" [(ngModel)]="newCustomer.customerId" placeholder="CUST-006" />
+    </div>
+    <div class="input-group">
+      <label>Status</label>
+      <select [(ngModel)]="newCustomer.status">
+        <option value="Active">Active</option>
+        <option value="Pending">Pending</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>First Name</label>
+      <input type="text" [(ngModel)]="newCustomer.firstName" placeholder="Jane" />
+    </div>
+    <div class="input-group">
+      <label>Last Name</label>
+      <input type="text" [(ngModel)]="newCustomer.lastName" placeholder="Doe" />
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="newCustomer.email" placeholder="jane@example.com" />
+    </div>
+    <div class="input-group">
+      <label>Phone</label>
+      <input type="text" [(ngModel)]="newCustomer.phone" placeholder="555-0199" />
+    </div>
+
+    <div class="input-group">
+      <label>Address</label>
+      <input type="text" [(ngModel)]="newCustomer.address" placeholder="123 Main St" />
+    </div>
+    <div class="input-group">
+      <label>City</label>
+      <input type="text" [(ngModel)]="newCustomer.city" placeholder="Los Angeles" />
+    </div>
+
+    <div class="input-group">
+      <label>State</label>
+      <input type="text" [(ngModel)]="newCustomer.state" placeholder="CA" />
+    </div>
+    <div class="input-group">
+      <label>Zip Code</label>
+      <input type="text" [(ngModel)]="newCustomer.zipCode" placeholder="90001" />
+    </div>
+
+    <button (click)="addCustomer()">Add Customer to Array</button>
+  </div>
+
+  <div id="customer-container">
+    @for (customer of customers(); track customer.customerId) {
+      <div class="customer-card">
+        <h3>
+          {{ customer.firstName }} {{ customer.lastName }}
+          <span>(#{{ customer.customerId }})</span>
+        </h3>
+        <p><strong>Contact:</strong> {{ customer.email }} | {{ customer.phone }}</p>
+        <p>
+          <strong>Address:</strong>
+          {{ customer.address }}, {{ customer.city }}, {{ customer.state }} {{ customer.zipCode }}
+        </p>
+        <span class="status status-{{ customer.status.toLowerCase() }}">
+          {{ customer.status }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

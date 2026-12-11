@@ -1,0 +1,51 @@
+.p2-wrapper {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #121212;
+  color: #e0e0e0;
+  padding: 40px;
+}
+
+h1 { color: #bb86fc; text-align: center; }
+
+.instruction {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  margin: 0 auto 30px auto;
+  max-width: 800px;
+  text-align: center;
+}
+
+#customer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.customer-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.customer-card h2 { margin: 0 0 10px 0; color: #03dac6; font-size: 1.4rem; }
+.customer-card h2 span { font-size: 1rem; color: #888; }
+.customer-card p { margin: 5px 0; color: #b0b0b0; }
+
+.customer-card .status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.status-active { background-color: #1b5e20; color: #a5d6a7; }
+.status-inactive { background-color: #b71c1c; color: #ef9a9a; }
+.status-pending { background-color: #f57f17; color: #fff59d; }

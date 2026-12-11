@@ -1,0 +1,33 @@
+<div class="p4-wrapper">
+  <h1>Customer Directory App (Angular P4 Component)</h1>
+
+  <div class="instruction">
+    <p>
+      Version 4: You can now Add AND Delete customers. Watch the UI re-render instantly when the array updates!
+    </p>
+  </div>
+  
+    <div id="customer-container">
+    @for (customer of customers(); track customer.customerId) {
+        <div class="customer-card">
+        <h3>
+            {{ customer.firstName }} {{ customer.lastName }}
+            <span>(#{{ customer.customerId }})</span>
+        </h3>
+        <button class="delete-btn" (click)="deleteCustomer($index)">Delete</button>
+        <p><strong>Contact:</strong> {{ customer.email }} | {{ customer.phone }}</p>
+        <p>
+            <strong>Address:</strong>
+            {{ customer.address }}, {{ customer.city }}, {{ customer.state }} {{ customer.zipCode }}
+        </p>
+        <span class="status status-{{ customer.status.toLowerCase() }}">
+            {{ customer.status }}
+        </span>
+        </div>
+    } @empty {
+        <div class="customer-card">
+        <p>No customers remaining in the directory.</p>
+        </div>
+    }
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="p1-wrapper">
+  <h1>Angular Project 1: JSON &amp; Service Console Parser</h1>
+
+  <div class="instruction">
+    <p>
+      The <code>P1Console</code> Angular component has initialized and read
+      <strong>{{ customers().length }}</strong> strictly-typed <code>Customer</code> records from
+      <code>CustomerService</code>.
+    </p>
+    <p>
+      Please open the <strong>Developer Console</strong> in your Chrome browser to view the
+      formatted customer data.
+    </p>
+    <p>
+      <small>(Shortcut: <code>Cmd + Option + J</code> on Mac or <code>Ctrl + Shift + J</code> on Windows)</small>
+    </p>
+
+    <button class="btn-reprint" (click)="printCustomerReport()">
+      Re-Print Report to Console
+    </button>
+  </div>
+</div>
